@@ -1,0 +1,2 @@
+"""Trading Strategy Simulator Package"""
+

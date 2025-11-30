@@ -1,0 +1,105 @@
+# Trading Simulator Configuration
+
+# Simulator Settings
+simulator:
+  slippage_bps: 5.0
+  feed_speed: 10.0
+  strategy_pool_size: 10
+  report_interval: 60.0
+
+# Data Files
+data:
+  contract_file: "Contract_File.csv"
+  market_data_file: "One_Day_Data_For_Simulaion.pkl"
+
+# Logging Directories
+logging:
+  base_dir: "logs"
+  strategy_log_dir: "logs/strategyLog"
+  server_log_dir: "logs/server"
+  reports_dir: "logs/reports"
+  orders_dir: "logs/orders"
+
+# Straddle Seller Strategy Configurations
+straddle_seller:
+  # Production configuration
+  production:
+    symbol: "NIFTY"
+    entry_time: "09:20:00"
+    exit_time: "15:10:00"
+    premium_percentage: 0.01  # 1% of spot price
+    stop_loss_percentage: 0.25  # 25% of premium
+    target_percentage: 0.50  # 50% of premium
+    lot_size: 1
+  
+  # Testing configuration
+  testing:
+    symbol: "NIFTY"
+    entry_time: "01:52:00"
+    exit_time: "01:53:00"
+    premium_percentage: 0.01
+    stop_loss_percentage: 0.25
+    target_percentage: 0.50
+    lot_size: 1
+    # Override for immediate testing
+    test_mode: true
+    # test_entry_delay_seconds: 5
+
+# Mean Reversion Strategy Configurations
+mean_reversion:
+  # Production configuration
+  production:
+    symbol: "NIFTY"
+    bb_period: 20
+    bb_std: 2.0
+    rsi_period: 14
+    ema_period: 20
+    lookback: 100
+    lot_size: 1
+    # Entry conditions
+    long_rsi_threshold: 30
+    short_rsi_threshold: 70
+    bb_touch_tolerance: 0.001  # 0.1%
+    exit_rsi_level: 50
+    # Exit time
+    exit_time: "15:15:00"
+  
+  # Testing configuration (very relaxed conditions for easy testing)
+  testing:
+    symbol: "NIFTY"
+    bb_period: 20
+    bb_std: 2.0
+    rsi_period: 14
+    ema_period: 20
+    lookback: 100
+    lot_size: 1
+    # Very relaxed entry conditions for testing
+    long_rsi_threshold: 45  # More lenient (was 30/35)
+    short_rsi_threshold: 55  # More lenient (was 70/65)
+    bb_touch_tolerance: 0.10  # 10% (very lenient - was 0.1%/2%)
+    exit_rsi_level: 50
+    exit_time: "15:15:00"
+    test_mode: true
+    # Alternative entry for testing (simpler logic)
+    use_alternative_entry: true  # Use simpler entry logic for testing
+    alternative_rsi_long: 40  # Enter long if RSI < this
+    alternative_rsi_short: 60  # Enter short if RSI > this
+
+# Alert Settings (Optional)
+alerts:
+  # Telegram Alerts
+  telegram:
+    enabled: false  # Set to true to enable Telegram alerts
+    bot_token: ""  # Your Telegram bot token (get from @BotFather)
+    chat_id: ""  # Your Telegram chat ID (get from @userinfobot)
+  
+  # Email Alerts
+  email:
+    enabled: false  # Set to true to enable email alerts
+    smtp_server: "smtp.gmail.com"  # SMTP server
+    smtp_port: 587  # SMTP port
+    username: ""  # Email username
+    password: ""  # Email password (use app password for Gmail)
+    from: ""  # From email address
+    to: ""  # To email address
+
